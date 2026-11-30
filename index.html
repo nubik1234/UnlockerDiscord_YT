@@ -79,8 +79,8 @@
     <section class="plan" aria-labelledby="tariff">
       <h2 id="tariff">Подписка «Доступ»</h2>
       <p class="price">100 ₽ <small>за 30 дней</small></p>
-      <p>Одна оплата через СБП. Продление по желанию.</p>
-      <button id="buy" type="button">Купить</button>
+      <p>СБП · комиссия 8 ₽ · итого к оплате 108 ₽. Продление по желанию.</p>
+      <form action="https://144.31.57.100/platega-pilot" method="get"><button type="submit">Купить · 108 ₽</button></form>
     </section>
   </div>
   <div class="details">
@@ -96,7 +96,7 @@
     <section aria-labelledby="steps">
       <h2 id="steps">Как подключиться после запуска оплаты</h2>
       <ol>
-        <li>Нажми «Купить», укажи email или Telegram-юзернейм для связи по заказу и оплати 100 ₽ через СБП.</li>
+        <li>Нажми «Купить», укажи email для связи по заказу и оплати 108 ₽ через СБП с учётом комиссии.</li>
         <li>После подтверждения платежа получи ключ активации на странице заказа.</li>
         <li>Установи «Доступ» на Windows, введи ключ в окне активации, выбери режим и нажми «Включить».</li>
       </ol>
@@ -119,18 +119,6 @@
     <form method="dialog"><button class="secondary" type="submit" autofocus>Закрыть</button></form>
   </div>
   <img id="preview-image" alt="">
-</dialog>
-<dialog id="checkout" aria-labelledby="checkout-title">
-  <h2 id="checkout-title">Подписка · 100 ₽ за 30 дней</h2>
-  <p id="status" role="status">Оплата пока недоступна. Можно посмотреть, как будет выглядеть оформление. Контакт не сохраняется.</p>
-  <form id="purchase">
-    <label for="contact">Email или Telegram-юзернейм</label>
-    <input id="contact" type="text" required maxlength="254" autocomplete="off" placeholder="you@example.com или @username">
-    <div class="buttons">
-      <button type="submit">Оплатить 100 ₽</button>
-      <button id="close" class="secondary" type="button">Закрыть</button>
-    </div>
-  </form>
 </dialog>
 <dialog id="support-dialog" aria-labelledby="support-title">
   <div class="preview-bar">
@@ -167,28 +155,5 @@
     if (event.target === preview) preview.close();
   });
 
-  const checkout = document.getElementById('checkout');
-  const contact = document.getElementById('contact');
-  const status = document.getElementById('status');
-  const previewMessage = status.textContent;
-  document.getElementById('buy').addEventListener('click', () => checkout.showModal());
-  document.getElementById('close').addEventListener('click', () => checkout.close());
-  checkout.addEventListener('close', () => {
-    contact.value = '';
-    contact.setCustomValidity('');
-    status.textContent = previewMessage;
-  });
-  contact.addEventListener('input', () => contact.setCustomValidity(''));
-  document.getElementById('purchase').addEventListener('submit', event => {
-    event.preventDefault();
-    const value = contact.value.trim();
-    if (!/^@?[a-z][a-z0-9_]{4,31}$/i.test(value) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      contact.setCustomValidity('Укажи email или Telegram-юзернейм.');
-      contact.reportValidity();
-      return;
-    }
-    contact.value = '';
-    status.textContent = 'Оплата пока недоступна. Деньги не списаны, контакт не сохранён.';
-  });
 </script>
 </html>
