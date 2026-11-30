@@ -115,7 +115,7 @@
     <section aria-labelledby="steps">
       <h2 id="steps">Как подключиться после запуска оплаты</h2>
       <ol>
-        <li>Нажми «Купить», укажи email для связи по заказу и оплати 108 ₽ через СБП с учётом комиссии.</li>
+        <li>Нажми «Купить», выбери доставку ключа по почте или в Telegram и оплати 108 ₽ через СБП.</li>
         <li>После подтверждения платежа получи ключ активации на странице заказа.</li>
         <li>Установи «Доступ» на Windows, введи ключ в окне активации, выбери режим и нажми «Включить».</li>
       </ol>
@@ -149,7 +149,8 @@
   <form class="email-form" method="post" action="https://144.31.57.100/platega-pilot">
     <label for="checkout-email">Почта для связи по заказу</label>
     <input id="checkout-email" name="email" type="email" autocomplete="email" maxlength="254" required autofocus>
-    <button type="submit">Оплатить 108 ₽ через СБП</button>
+    <button type="submit">Оплатить · получить на почту</button>
+    <button class="secondary" type="submit" name="channel" value="telegram" formnovalidate>Оплатить · получить в Telegram</button>
   </form>
 </dialog>
 <dialog id="support-dialog" aria-labelledby="support-title">
