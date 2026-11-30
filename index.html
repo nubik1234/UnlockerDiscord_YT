@@ -54,6 +54,25 @@
   .details ul, .details ol { color: #d9c8e8; line-height: 1.6; padding-left: 1.4rem; }
   .details li + li { margin-top: .65rem; }
   @media (max-width: 44rem) { main, .details, .purchase-row { grid-template-columns: 1fr; } }
+  #checkout { border-color: #8864b9; background: linear-gradient(145deg, #34204e, #201229); box-shadow: 0 24px 65px #08040dba; }
+  #checkout h2 { margin: 0; }
+  #checkout .checkout-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+  #checkout .checkout-header form { margin: 0; }
+  #checkout .checkout-header button { padding: .4rem .75rem; }
+  #checkout .total { margin: 1rem 0 .2rem; font-size: 2rem; font-weight: 750; }
+  #checkout .breakdown { margin: 0 0 1rem; color: #ddcce9; }
+  #checkout .email-form { display: grid; gap: .7rem; }
+  #checkout .email-form input { width: 100%; min-width: 0; }
+  #checkout .email-form button { margin-top: .25rem; }
+  #checkout :focus-visible { outline: 3px solid #d4adff; outline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    #checkout[open] { animation: checkout-in .25s ease-out both; }
+    #checkout[open]::backdrop { animation: backdrop-in .25s ease-out both; }
+    #checkout .email-form button { transition: transform .16s ease; }
+    #checkout .email-form button:active { transform: scale(.98); }
+    @keyframes checkout-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+    @keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+  }
 </style>
 <header><strong>Доступ</strong><nav aria-label="Навигация"><a href="#product">О приложении</a><a href="#tariff">Подписка</a><a href="support.html" data-support>Создать обращение</a><a href="https://t.me/NubikVibeDostupSupportBot">Бот поддержки</a></nav></header>
 <main>
@@ -80,7 +99,7 @@
       <h2 id="tariff">Подписка «Доступ»</h2>
       <p class="price">100 ₽ <small>за 30 дней</small></p>
       <p>СБП · комиссия 8 ₽ · итого к оплате 108 ₽. Продление по желанию.</p>
-      <form action="https://144.31.57.100/platega-pilot" method="get"><button type="submit">Купить · 108 ₽</button></form>
+      <form id="open-checkout" action="https://144.31.57.100/platega-pilot" method="get"><button type="submit">Купить · 108 ₽</button></form>
     </section>
   </div>
   <div class="details">
@@ -120,6 +139,19 @@
   </div>
   <img id="preview-image" alt="">
 </dialog>
+<dialog id="checkout" aria-labelledby="checkout-title">
+  <div class="checkout-header">
+    <h2 id="checkout-title">Доступ на 30 дней</h2>
+    <form method="dialog"><button class="secondary" type="submit" aria-label="Закрыть окно оплаты">×</button></form>
+  </div>
+  <p class="total">108 ₽</p>
+  <p class="breakdown">Тариф 100 ₽ и комиссия СБП 8 ₽</p>
+  <form class="email-form" method="post" action="https://144.31.57.100/platega-pilot">
+    <label for="checkout-email">Почта для связи по заказу</label>
+    <input id="checkout-email" name="email" type="email" autocomplete="email" maxlength="254" required autofocus>
+    <button type="submit">Оплатить 108 ₽ через СБП</button>
+  </form>
+</dialog>
 <dialog id="support-dialog" aria-labelledby="support-title">
   <div class="preview-bar">
     <h2 id="support-title">Поддержка «Доступа»</h2>
@@ -128,6 +160,16 @@
   <iframe id="support-frame" title="Форма обращения в поддержку"></iframe>
 </dialog>
 <script>
+  const checkoutDialog = document.getElementById('checkout');
+  if (typeof checkoutDialog.showModal === 'function') {
+    document.getElementById('open-checkout').addEventListener('submit', event => {
+      event.preventDefault();
+      checkoutDialog.showModal();
+    });
+    checkoutDialog.addEventListener('click', event => {
+      if (event.target === checkoutDialog) checkoutDialog.close();
+    });
+  }
   const supportDialog = document.getElementById('support-dialog');
   const supportFrame = document.getElementById('support-frame');
   document.querySelectorAll('[data-support]').forEach(link => {
