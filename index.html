@@ -25,9 +25,9 @@
   header nav { display: flex; flex-wrap: wrap; gap: .6rem 1.3rem; }
   .download { display: inline-block; margin-top: .6rem; padding: .85rem 1.3rem; border-radius: .7rem; background: #a375f5; color: #160921; font-weight: 700; text-decoration: none; }
   .gallery { display: grid; justify-items: center; gap: .65rem; margin: 0; }
-  .gallery img { display: block; width: min(100%, 20rem); height: auto; border: 1px solid #75549b; border-radius: .9rem; }
+  .gallery img { display: block; width: min(100%, 34rem); height: auto; border: 1px solid #75549b; border-radius: .9rem; }
   .gallery figcaption, .platform { color: #d9c8e8; font-size: .9rem; }
-  .gallery .zoom { display: grid; justify-items: center; padding: 0; background: transparent; cursor: zoom-in; }
+  .gallery .zoom { width: 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 0; background: transparent; cursor: zoom-in; }
   .gallery .zoom:hover img { border-color: #c4a0ff; }
   .setup-preview { margin-top: 1rem; justify-items: start; }
   .setup-preview img { width: min(100%, 23rem); }
@@ -79,19 +79,19 @@
   <section id="product">
     <h1>«Доступ» для Windows</h1>
     <p>«Доступ» — приложение с выборочным VPN-туннелем. Оно направляет соединения выбранных сайтов, программ и игровых сервисов по настроенным маршрутам. В окне приложения можно выбрать режим и увидеть, какие маршруты активны.</p>
-    <a class="download" href="https://github.com/nubik1234/UnlockerDiscord_YT/releases/download/v1.9.13/Dostup-Setup-1.9.13.exe">Скачать для Windows</a>
-    <p class="platform">Windows x64 · v1.9.13 · установщик</p>
+    <a class="download" href="https://github.com/nubik1234/UnlockerDiscord_YT/releases/download/v1.9.16/Dostup-Setup-1.9.16.exe">Скачать для Windows</a>
+    <p class="platform">Windows x64 · v1.9.16 · установщик</p>
   </section>
   <figure class="gallery">
-    <button class="zoom" type="button" data-preview="Главное окно" aria-label="Увеличить скриншот главного окна"><img src="dostup-app-198.jpg" width="510" height="691" alt="Окно «Доступа» со списком сервисов и расширенным режимом"></button>
-    <figcaption>Главное окно версии 1.9.8 · нажми, чтобы увеличить</figcaption>
+    <button class="zoom" type="button" data-preview="Главное окно" aria-label="Увеличить скриншот главного окна"><img src="dostup-app-1916.png" width="800" height="600" alt="Главное окно «Доступа» с переключателем режимов и графиком скорости сети"></button>
+    <figcaption>Главное окно версии 1.9.16 · нажми, чтобы увеличить</figcaption>
   </figure>
   <div class="purchase-row">
     <section aria-labelledby="usage">
       <h2 id="usage">Как пользоваться</h2>
-      <p>Установи приложение, выбери базовый или расширенный режим и нажми «Включить». Карточки в главном окне показывают, для каких сервисов активен выбранный маршрут.</p>
+      <p>Установи приложение, выбери базовый или расширенный режим и нажми круглую кнопку питания. Во вкладке «Сервисы» можно посмотреть, какие маршруты включены.</p>
       <figure class="gallery setup-preview">
-        <button class="zoom" type="button" data-preview="Установщик" aria-label="Увеличить скриншот установщика"><img src="dostup-setup.jpg" width="522" height="357" loading="lazy" alt="Установщик «Доступа» с выбором папки и ярлыка"></button>
+        <button class="zoom" type="button" data-preview="Установщик" aria-label="Увеличить скриншот установщика"><img src="dostup-setup-1916.png" width="536" height="369" loading="lazy" alt="Установщик «Доступа» с выбором папки и ярлыка"></button>
         <figcaption>Установщик с выбором папки и ярлыка</figcaption>
       </figure>
     </section>
@@ -108,7 +108,8 @@
       <ul>
         <li><strong>Ключ активации на 30 дней.</strong> Он открывает доступ к сетевым профилям приложения на Windows.</li>
         <li><strong>Два режима подключения.</strong> Базовый предназначен для YouTube и Discord. Расширенный добавляет маршруты для Telegram, Patreon, ChatGPT, Google Antigravity, Trike Isle, поиска серверов The Isle и отдельных сервисов The Outlast Trials.</li>
-        <li><strong>Что изменилось в 1.9.13.</strong> В расширенном режиме фото и вложения Discord передаются через отдельный маршрут. Голос и видеотрансляции по UDP идут напрямую. Приложение отличает свой сетевой адаптер от других VPN.</li>
+        <li><strong>Что изменилось в 1.9.16.</strong> На главном экране появились график скорости сети и таймер сеанса. В окне активации можно показать и скрыть ключ.</li>
+        <li><strong>Аварийный режим.</strong> Если сервер лицензий недоступен, базовый режим работает до 60 минут с последней успешной проверки в версии 1.9.16, в пределах срока лицензии. При первой активации нужна связь с сервером.</li>
         <li><strong>Управление из приложения.</strong> В окне можно включать и выключать подключение и видеть, какие маршруты активны.</li>
       </ul>
       <p>Подписка относится к функциям «Доступа». Учётные записи и платные функции сторонних сервисов оформляются отдельно.</p>
@@ -118,7 +119,7 @@
       <ol>
         <li>Нажми «Купить», выбери доставку ключа по почте или в Telegram и оплати 108 ₽ через СБП.</li>
         <li>После подтверждения платежа получи ключ активации на странице заказа.</li>
-        <li>Установи «Доступ» на Windows, введи ключ в окне активации, выбери режим и нажми «Включить».</li>
+        <li>Установи «Доступ» на Windows, введи ключ в окне активации, выбери режим и нажми круглую кнопку питания.</li>
       </ol>
       <p>Продление оформляется отдельным платежом. По вопросам активации и заказа можно написать в поддержку.</p>
     </section>
