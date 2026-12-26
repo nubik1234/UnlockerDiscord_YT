@@ -66,6 +66,7 @@
         const {ticket} = await response.json();
         form.reset();
         result.textContent = `Обращение №${ticket} принято.`;
+      }
     } catch {
       result.textContent = 'Не удалось отправить обращение. Попробуй позже.';
     } finally {
