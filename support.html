@@ -27,6 +27,7 @@
   <form id="ticket" data-endpoint="https://144.31.57.100/support/tickets">
     <label for="contact">Email или Telegram-юзернейм</label>
     <input id="contact" type="text" required maxlength="254" placeholder="you@example.com или @username">
+    <p id="tg-help" hidden>После отправки открой ссылку и нажми «Запустить» в боте поддержки, даже если ты уже запускал его раньше. Так бот узнает, куда прислать ответ.</p>
     <label for="message">Сообщение</label>
     <textarea id="message" required maxlength="1000" rows="6"></textarea>
     <button type="submit" disabled>Отправить обращение</button>
@@ -39,6 +40,11 @@
   const result = document.getElementById('result');
   const button = form.querySelector('button');
   const endpoint = form.dataset.endpoint;
+  const contact = document.getElementById('contact');
+  const help = document.getElementById('tg-help');
+  const showHelp = () => { help.hidden = !contact.value.trim().startsWith('@'); };
+  contact.addEventListener('input', showHelp);
+  showHelp();
   if (endpoint) {
     button.disabled = false;
     result.textContent = '';
@@ -62,9 +68,18 @@
         result.textContent = 'Подожди минуту перед отправкой нового обращения.';
       } else {
         if (response.status !== 201) throw new Error('Ticket rejected');
-        const {ticket} = await response.json();
+        const {ticket, start} = await response.json();
         form.reset();
-        result.textContent = `Обращение №${ticket} принято.`;
+        showHelp();
+        result.textContent = `Обращение №${ticket} принято. `;
+        if (start && /^ticket_[A-Za-z0-9_-]{32}$/.test(start)) {
+          const link = document.createElement('a');
+          link.href = 'https://t.me/NubikVibeDostupSupportBot?start=' + start;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = 'Открыть бота и нажать «Запустить»';
+          result.append(link, ' для получения ответа. Ссылка действует 24 часа.');
+        }
       }
     } catch {
       result.textContent = 'Не удалось отправить обращение. Попробуй позже.';
